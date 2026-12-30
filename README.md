@@ -10,10 +10,29 @@ turned out to have no Asian locations on the promo tier, annual
 plans that only accepted Wise/crypto, and prices that expired
 before checkout.
 
-## Install
+## Install (agent skill)
 
 ```bash
 npx skills add muse-noonpage/vps-deal-verifier
+```
+
+## MCP server
+
+Zero-dependency Python (stdio). Two tools:
+
+- `deal_checklist` — the cart-level verification checklist
+- `score_deal` — score a deal 0-100 from verified facts;
+  unverified items earn no points
+
+```json
+{
+  "mcpServers": {
+    "vps-deal-verifier": {
+      "command": "python3",
+      "args": ["/path/to/vps-deal-verifier/mcp/server.py"]
+    }
+  }
+}
 ```
 
 ## Author
